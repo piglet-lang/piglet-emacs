@@ -126,7 +126,7 @@
        "(source
           (dict
             (prefix_name) @prefix . (symbol) @sym)
-            (#equal @prefix \":pkg:name\"))"))
+            (.eq? @prefix \":pkg:name\"))"))
 
 (setq piglet--find-module-name-query
       (treesit-query-compile
@@ -134,7 +134,7 @@
        "(source .
           (list
             (symbol) @list-head . (symbol) @name)
-            (#equal @list-head \"module\"))"))
+            (.eq? @list-head \"module\"))"))
 
 (defun piglet--package-root (file)
   (locate-dominating-file file "package.pig"))
